@@ -30,10 +30,9 @@ p { line-height: 1.48; }
 .skip-link { position: absolute; top: -100px; left: var(--pad); padding: 12px; background: var(--orange); z-index: 30; }
 .skip-link:focus { top: 8px; }
 .site-header { min-height: 88px; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-inline: var(--pad); background: var(--paper); }
-.brand { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; flex: none; }
-.brand-usm { color: var(--purple); font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: -.09em; }
-.brand-apex { display: block; border-left: 3px solid var(--orange); padding-left: 12px; color: var(--purple); font-size: 12px; line-height: 1.05; font-weight: 800; letter-spacing: -.02em; }
-.brand-apex b { color: #a84b09; }
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; flex: none; }
+.brand img { width: clamp(142px, 17vw, 192px); height: auto; object-fit: contain; }
+.brand-year { color: var(--purple); border-left: 3px solid var(--orange); padding-left: 10px; font-size: 14px; font-weight: 800; line-height: 1.1; }
 .nav { display: flex; align-items: center; gap: clamp(18px, 2.3vw, 38px); font-size: 15px; font-weight: 700; }
 .nav a { text-decoration: none; transition: color .2s ease; }
 .nav a:hover { color: #a54808; }
@@ -101,11 +100,14 @@ p { line-height: 1.48; }
 .stage-text p { margin-top: 12px; font-size: 17px; max-width: 370px; }
 .people { background: var(--orange); color: var(--deep); }
 .people-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 7vw; align-items: center; }
-.people-lead p { margin-top: 38px; max-width: 490px; font-size: clamp(20px, 2vw, 28px); font-weight: 600; line-height: 1.35; }
+.organiser { display: flex; align-items: center; gap: 22px; margin-top: 38px; max-width: 560px; }
+.people-lead p { max-width: 490px; font-size: clamp(20px, 2vw, 28px); font-weight: 600; line-height: 1.35; }
+.logo-frame { display: flex; flex: none; align-items: center; justify-content: center; width: 90px; height: 86px; padding: 9px; background: var(--white); }
+.logo-frame img { width: 100%; height: 100%; object-fit: contain; }
 .people-names h3 { font-size: 28px; margin-bottom: 26px; }
 .people-names ul { padding: 0; list-style: none; }
-.people-names li { display: flex; justify-content: space-between; gap: 20px; padding: 15px 0; border-bottom: 2px solid rgba(41,19,63,.3); font-size: clamp(16px, 1.5vw, 21px); font-weight: 700; }
-.people-names li span { white-space: nowrap; }
+.people-names li { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 12px 0; border-bottom: 2px solid rgba(41,19,63,.3); font-size: clamp(16px, 1.5vw, 21px); font-weight: 700; }
+.people-abbr { white-space: nowrap; font-size: 16px; }
 .people-note { margin-top: 36px; max-width: 610px; font-size: 17px; }
 .partner { display: block; background: var(--deep); color: white; padding-top: 0; }
 .photo-strip { height: clamp(130px, 19vw, 260px); display: grid; grid-template-columns: 1.2fr .8fr 1fr 1fr; overflow: hidden; }
@@ -152,9 +154,10 @@ p { line-height: 1.48; }
 }
 @media (max-width: 640px) {
   .site-header { min-height: 70px; }
-  .brand-usm { font-size: 30px; }
-  .brand-apex { font-size: 10px; }
+  .brand img { width: clamp(120px, 36vw, 145px); }
+  .brand-year { display: none; }
   .nav { font-size: 14px; }
+  .nav-contact { white-space: nowrap; }
   .nav a:nth-child(2) { display: none; }
   .hero { min-height: auto; }
   .hero-mosaic { height: 38svh; min-height: 250px; grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: 1fr 1fr; }
@@ -190,8 +193,12 @@ p { line-height: 1.48; }
   .stage-text { padding-top: 16px; }
   .stage-text h3 { font-size: 27px; }
   .stage-text p { font-size: 16px; }
-  .people-lead p { font-size: 21px; margin-top: 28px; }
-  .people-names li { font-size: 16px; }
+  .organiser { margin-top: 28px; gap: 16px; }
+  .organiser .logo-frame { width: 76px; height: 76px; }
+  .people-lead p { font-size: 19px; }
+  .people-names li { grid-template-columns: 74px minmax(0, 1fr); gap: 12px; font-size: 16px; }
+  .people-names .logo-frame { width: 74px; height: 70px; padding: 6px; grid-row: span 2; }
+  .people-abbr { font-size: 14px; align-self: start; }
   .people-note { font-size: 16px; }
   .photo-strip { height: 125px; grid-template-columns: repeat(4, 1fr); overflow: hidden; }
   .partner-content { padding-block: 95px; gap: 45px; }
